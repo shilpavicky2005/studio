@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { BarChart, Calculator, TrendingUp } from 'lucide-react';
+import { BarChart, Calculator, TrendingUp, RotateCcw } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface CalculationResult {
@@ -47,17 +47,19 @@ const compoundingOptions = [
 
 const COLORS = ['hsl(var(--chart-1))', 'hsl(var(--chart-2))'];
 
+const defaultValues = {
+  principal: 100000,
+  rate: 5,
+  years: 5,
+  compoundingFrequency: '4',
+};
+
 export default function FdCalculator() {
   const [result, setResult] = useState<CalculationResult | null>(null);
 
   const form = useForm<FdCalculatorFormValues>({
     resolver: zodResolver(FdCalculatorSchema),
-    defaultValues: {
-      principal: 100000,
-      rate: 5,
-      years: 5,
-      compoundingFrequency: '4',
-    },
+    defaultValues,
   });
 
   function onSubmit(values: FdCalculatorFormValues) {
@@ -75,6 +77,11 @@ export default function FdCalculator() {
       principal: p,
       totalInterest,
     });
+  }
+
+  function handleReset() {
+    form.reset(defaultValues);
+    setResult(null);
   }
   
   const pieChartData = result ? [
@@ -161,9 +168,12 @@ export default function FdCalculator() {
                 )}
               />
             </CardContent>
-            <CardFooter>
-              <Button type="submit" className="w-full md:w-auto">
+            <CardFooter className="flex-wrap gap-2">
+              <Button type="submit" className="w-full sm:w-auto">
                 <BarChart className="mr-2 h-4 w-4" /> Calculate Maturity
+              </Button>
+              <Button type="button" variant="outline" onClick={handleReset} className="w-full sm:w-auto">
+                <RotateCcw className="mr-2 h-4 w-4" /> Reset
               </Button>
             </CardFooter>
           </form>
