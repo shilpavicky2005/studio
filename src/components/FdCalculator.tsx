@@ -29,7 +29,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { BarChart, Calculator, TrendingUp, RotateCcw, XCircle } from 'lucide-react';
+import { BarChart, Calculator, TrendingUp, RotateCcw } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts';
 
 interface CalculationResult {
@@ -174,9 +174,6 @@ export default function FdCalculator() {
               </Button>
               <Button type="button" variant="outline" onClick={handleReset} className="w-full sm:w-auto">
                 <RotateCcw className="mr-2 h-4 w-4" /> Reset
-              </Button>
-              <Button type="button" variant="destructive" onClick={handleReset} className="w-full sm:w-auto">
-                <XCircle className="mr-2 h-4 w-4" /> Clear
               </Button>
             </CardFooter>
           </form>
